@@ -1,0 +1,13 @@
+# сборка
+/build/
+/build-*/
+/tictactoe
+/tictactoe.exe
+
+# локальная история партий
+/.tictactoe-history.txt
+/.tictactoe-history.txt.tmp
+/.tictactoe-history.backup.txt
+
+# файлы macOS
+.DS_Store

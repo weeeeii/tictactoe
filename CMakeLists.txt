@@ -1,0 +1,51 @@
+cmake_minimum_required(VERSION 3.16)
+project(tictactoe VERSION 1.0 LANGUAGES CXX)
+
+function(course_compiler_options target)
+    set_target_properties(${target} PROPERTIES CXX_EXTENSIONS OFF)
+    target_compile_features(${target} PRIVATE cxx_std_17)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4 /utf-8)
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+endfunction()
+
+add_library(game STATIC src/game.cpp src/history.cpp src/strategies.cpp)
+target_include_directories(game PUBLIC src)
+course_compiler_options(game)
+
+add_library(terminal STATIC src/console.cpp src/platform.cpp src/renderer.cpp)
+target_link_libraries(terminal PUBLIC game)
+course_compiler_options(terminal)
+
+add_executable(tictactoe src/main.cpp)
+target_link_libraries(tictactoe PRIVATE terminal)
+course_compiler_options(tictactoe)
+
+include(CTest)
+if(BUILD_TESTING)
+    include(FetchContent)
+    if(POLICY CMP0135)
+        cmake_policy(SET CMP0135 NEW)
+    endif()
+    set(BUILD_GMOCK OFF CACHE BOOL "Build GoogleMock")
+    if(MSVC)
+        set(gtest_force_shared_crt ON CACHE BOOL "Use the shared MSVC runtime")
+    endif()
+    FetchContent_Declare(googletest
+        URL https://codeload.github.com/google/googletest/tar.gz/refs/tags/v1.16.0
+        URL_HASH SHA256=78c676fc63881529bf97bf9d45948d905a66833fbfa5318ea2cd7478cb98f399
+    )
+    FetchContent_MakeAvailable(googletest)
+
+    include(GoogleTest)
+    add_executable(game_test tests/game_test.cpp)
+    target_link_libraries(game_test PRIVATE game GTest::gtest_main)
+    course_compiler_options(game_test)
+    gtest_discover_tests(game_test)
+    add_executable(console_test tests/console_test.cpp)
+    target_link_libraries(console_test PRIVATE terminal GTest::gtest_main)
+    course_compiler_options(console_test)
+    gtest_discover_tests(console_test)
+endif()

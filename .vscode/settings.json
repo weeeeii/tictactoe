@@ -1,0 +1,14 @@
+{
+    "code-runner.executorMap": {
+        "cpp": "cd \"$workspaceRoot\" && cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && cmake --build build --target tictactoe && ./build/tictactoe"
+    },
+    "code-runner.ignoreSelection": true,
+    "code-runner.runInTerminal": true,
+    "files.exclude": {
+        "build": true
+    },
+    "C_Cpp.default.cppStandard": "c++17",
+    "C_Cpp.default.compileCommands": [
+        "${workspaceFolder}/build/compile_commands.json"
+    ]
+}
