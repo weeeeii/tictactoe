@@ -4,6 +4,8 @@
 
 ## Сборка и запуск
 
+### macOS и Linux
+
 Понадобятся компилятор с поддержкой C++17 и CMake 3.16 или новее. Из папки проекта выполните команды для macOS или Linux:
 
 ```bash
@@ -18,6 +20,16 @@ cmake --build build
 cmake -S . -B build-game -DBUILD_TESTING=OFF
 cmake --build build-game
 ./build-game/tictactoe
+```
+
+### Windows
+
+Понадобятся CMake 3.21 или новее и Visual Studio 2022 либо Build Tools for Visual Studio 2022 с компонентом «Разработка классических приложений на C++». Откройте PowerShell в папке проекта и выполните команды. Этот вариант собирает игру без загрузки GoogleTest.
+
+```powershell
+cmake -S . -B build-windows -G "Visual Studio 17 2022" -DBUILD_TESTING=OFF
+cmake --build build-windows --config Release
+.\build-windows\Release\tictactoe.exe
 ```
 
 ## Как играть
